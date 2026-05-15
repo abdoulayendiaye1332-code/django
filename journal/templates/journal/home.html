@@ -1,0 +1,54 @@
+<h1>Liste des Activités</h1>
+
+<a href="{% url 'create' %}">
+    Ajouter activité
+</a>
+
+<hr>
+
+{% for entry in entries %}
+
+<h2>{{ entry.titre }}</h2>
+
+<p>{{ entry.contenu }}</p>
+
+<p>{{ entry.auteur }}</p>
+
+<p>{{ entry.date_creation }}</p>
+
+<a href="{% url 'detail' entry.id %}">
+    Voir
+</a>
+
+<hr>
+
+{% endfor %}
+
+
+{% if is_paginated %}
+
+    {% if page_obj.has_previous %}
+
+        <a href="?page=1">Premier</a>
+
+        <a href="?page={{ page_obj.previous_page_number }}">
+            Précédent
+        </a>
+
+    {% endif %}
+
+
+    <span>
+        {{ page_obj.number }}
+    </span>
+
+
+    {% if page_obj.has_next %}
+
+        <a href="?page={{ page_obj.next_page_number }}">
+            Suivant
+        </a>
+
+    {% endif %}
+
+{% endif %}

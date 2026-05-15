@@ -1,0 +1,21 @@
+<h1>{{ object.titre }}</h1>
+
+<p>{{ object.contenu }}</p>
+
+<p>{{ object.auteur }}</p>
+
+<p>{{ object.date_creation }}</p>
+
+{% if object.image %}
+    <img src="{{ object.image.url }}" width="300">
+{% endif %}
+
+<br><br>
+
+<a href="{% url 'update' object.id %}">
+    Modifier
+</a>
+
+<a href="{% url 'delete' object.id %}">
+    Supprimer
+</a>
